@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAYNE STUDIO - Roblox Development</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff003c;
+            --primary-dark: #cc0030;
+            --primary-glow: #ff3366;
+            --secondary: #0a0a0a;
+            --accent: #1a1a1a;
+            --text: #ffffff;
+            --text-secondary: #b3b3b3;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a0005 50%, #33000a 100%);
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 0, 60, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 60, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 0, 60, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff003c, #ff3366, #ff003c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 50px rgba(255, 0, 60, 0.7);
+            margin-bottom: 10px;
+            letter-spacing: 4px;
+            position: relative;
+            display: inline-block;
+            animation: textGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from { text-shadow: 0 0 20px rgba(255, 0, 60, 0.5); }
+            to { text-shadow: 0 0 30px rgba(255, 0, 60, 0.8), 0 0 40px rgba(255, 0, 60, 0.6); }
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff003c, transparent);
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-top: 10px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: rgba(10, 10, 10, 0.8);
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 60, 0.4), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 0, 60, 0.15);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .nav-btn.active {
+            background: rgba(255, 0, 60, 0.25);
+            box-shadow: 0 0 35px rgba(255, 0, 60, 0.7);
+            border-color: var(--primary-glow);
+        }
+
+        .content-section {
+            display: none;
+            background: rgba(10, 10, 10, 0.8);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 0, 60, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-glow), transparent);
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 40px;
+            color: var(--text);
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .work-card {
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 0, 60, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .work-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 60, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .work-card:hover::before {
+            left: 100%;
+        }
+
+        .work-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(255, 0, 60, 0.3);
+            border-color: var(--primary);
+        }
+
+        .project-video {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+
+        .project-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: var(--text);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .project-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            margin-bottom: 25px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .tech-tag {
+            background: rgba(255, 0, 60, 0.2);
+            color: var(--primary);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 0, 60, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            background: rgba(255, 0, 60, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .project-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            background: rgba(10, 10, 10, 0.8);
+            border-top: 1px solid rgba(255, 0, 60, 0.2);
+        }
+
+        .price-tag {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #00ff88;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .robux-icon {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .info-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .profile-card {
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 0, 60, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            margin: 0 auto 25px;
+            background: linear-gradient(45deg, #33000a, #1a0005);
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.3);
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .profile-title {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .pricing-info {
+            background: rgba(255, 0, 60, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 0, 60, 0.3);
+        }
+
+        .pricing-info h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 0, 60, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 0, 60, 0.4);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 0, 60, 0.4);
+        }
+
+        .details {
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid rgba(255, 0, 60, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .details h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .details h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .about-text {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 18px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+        }
+
+        .detail-label {
+            font-weight: 700;
+            width: 160px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .detail-value {
+            flex: 1;
+            font-size: 1.1rem;
+        }
+
+        .skills-section {
+            margin-top: 35px;
+        }
+
+        .skill-category {
+            margin-bottom: 30px;
+        }
+
+        .skill-category h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+            color: var(--primary);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 0, 60, 0.15);
+            color: var(--text);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 0, 60, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(255, 0, 60, 0.3);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 0, 60, 0.3);
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .logo { font-size: 2.5rem; }
+            .navigation { flex-direction: column; align-items: center; }
+            .nav-btn { width: 280px; }
+            .info-content { grid-template-columns: 1fr; }
+            .work-grid { grid-template-columns: 1fr; }
+            .detail-item { flex-direction: column; }
+            .detail-label { width: 100%; margin-bottom: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">VAYNE STUDIO</div>
+            <div class="tagline">ROBLOX DEVELOPER</div>
+        </header>
+
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('work')">
+                <i class="fas fa-code"></i> MY WORK
+            </button>
+            <button class="nav-btn" onclick="showSection('info')">
+                <i class="fas fa-user"></i> ABOUT & PRICING
+            </button>
+        </div>
+
+        <section id="work" class="content-section active">
+            <h2 class="section-title">ROBLOX PROJECTS</h2>
+            <div class="work-grid">
+                <!-- Movement System -->
+                <div class="work-card">
+                    <div class="project-video">
+                        <video controls muted>
+                            <source src="https://i.imgur.com/uNpSb4A.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <span class="project-badge">Movement</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Advanced Movement System</h3>
+                        <div class="project-subtitle">Walk/Run/Sliding with Particle Effects</div>
+                        <p class="project-description">
+                            A sophisticated movement system featuring smooth transitions between walking, 
+                            running, and sliding animations. Includes custom particle effects that activate 
+                            during slides and sprints, creating immersive visual feedback. The system is 
+                            fully optimized and responsive to player input.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Lua Scripting</span>
+                            <span class="tech-tag">Animation</span>
+                            <span class="tech-tag">Particle Effects</span>
+                            <span class="tech-tag">Character Controller</span>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <div class="price-tag">
+                            <span class="robux-icon">R$</span>
+                            <span>400</span>
+                        </div>
+                        <button class="btn" onclick="contactCommission()">Commission</button>
+                    </div>
+                </div>
+
+                <!-- Downed Animation System -->
+                <div class="work-card">
+                    <div class="project-video">
+                        <video controls muted>
+                            <source src="https://i.imgur.com/7VAurxS.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <span class="project-badge">Animation</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Downed State System</h3>
+                        <div class="project-subtitle">Falling Animations with Movement Lock</div>
+                        <p class="project-description">
+                            Realistic downed state implementation where players experience smooth falling 
+                            animations when defeated. The system completely locks player movement until 
+                            animations finish, ensuring cinematic gameplay moments. Perfect for combat 
+                            games, RPGs, or any experience requiring dramatic player states.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Animation Controller</span>
+                            <span class="tech-tag">State Management</span>
+                            <span class="tech-tag">Player Controls</span>
+                            <span class="tech-tag">Game Design</span>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <div class="price-tag">
+                            <span class="robux-icon">R$</span>
+                            <span>970</span>
+                        </div>
+                        <button class="btn" onclick="contactCommission()">Commission</button>
+                    </div>
+                </div>
+
+                <!-- Inventory GUI System -->
+                <div class="work-card">
+                    <div class="project-video">
+                        <video controls muted>
+                            <source src="https://i.imgur.com/O0IRCDf.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <span class="project-badge">GUI System</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Dynamic Inventory System</h3>
+                        <div class="project-subtitle">Interactive GUI with Item Collection</div>
+                        <p class="project-description">
+                            Fully functional inventory GUI that displays collected items with smooth spinning 
+                            animations. When players pick up items, they automatically appear in the inventory 
+                            with visual feedback. The system supports multiple item types, organized display, 
+                            and can be easily expanded for complex inventory management needs.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">GUI Design</span>
+                            <span class="tech-tag">UI Animation</span>
+                            <span class="tech-tag">Data Management</span>
+                            <span class="tech-tag">Item System</span>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <div class="price-tag">
+                            <span class="robux-icon">R$</span>
+                            <span>500</span>
+                        </div>
+                        <button class="btn" onclick="contactCommission()">Commission</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="info" class="content-section">
+            <h2 class="section-title">ABOUT & SERVICES</h2>
+            <div class="info-content">
+                <div class="profile-card">
+                    <div class="profile-img">
+                        <img src="https://i.pinimg.com/736x/80/13/98/801398f3e25eb51b2478390ba9e5152c.jpg" alt="Vayne Profile">
+                    </div>
+                    <h2 class="profile-name">VAYNE</h2>
+                    <div class="profile-title">ROBLOX DEVELOPER</div>
+                    <p>Turning creative ideas into polished, functional Roblox experiences.</p>
+                    
+                    <div class="pricing-info">
+                        <h3>💰 Commission Pricing</h3>
+                        <p><strong>Advanced Movement: <span class="robux-icon">R$</span>400</strong></p>
+                        <p><strong>Downed System: <span class="robux-icon">R$</span>970</strong></p>
+                        <p><strong>Inventory GUI: <span class="robux-icon">R$</span>500</strong></p>
+                        <p>Custom projects priced based on complexity</p>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://www.roblox.com/users/1738314395/profile" class="social-link" target="_blank">
+                            <i class="fab roblox-icon">R</i>
+                        </a>
+                        <a href="https://www.youtube.com/@hkrsstudio" class="social-link" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://discord.com/users/vaynezone" class="social-link" target="_blank">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="details">
+                    <h2>About Me</h2>
+                    <div class="about-text">
+                        <p>My name is Vayne, and I've been scripting on Roblox Studio for around a year. I started learning just from out of curiosity, but now I'm really focused on improving and making scripting something serious.</p>
+                        
+                        <p>I enjoy creating systems, solving bugs, and turning ideas into actual working features. There's nothing more satisfying than seeing a concept come to life through code and making it work smoothly in-game.</p>
+                        
+                        <p><strong>Why my prices are low:</strong> I keep my prices affordable because I want more experience and more projects to build my portfolio - not because I'm bad at what I do. I take every commission seriously, I communicate clearly, and I always try to deliver clean, working scripts.</p>
+                        
+                        <p>If you need someone who actually cares and will finish the job properly, send DM to me in discord. Let's work together to make your Roblox project amazing!</p>
+                    </div>
+                    
+                    <div class="skills-section">
+                        <div class="skill-category">
+                            <h3>Development Skills</h3>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Lua Scripting</span>
+                                <span class="skill-tag">Animation Systems</span>
+                                <span class="skill-tag">GUI Development</span>
+                                <span class="skill-tag">Game Mechanics</span>
+                                <span class="skill-tag">Optimization</span>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h3>Specialties</h3>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Movement Systems</span>
+                                <span class="skill-tag">UI/UX Design</span>
+                                <span class="skill-tag">Character Controllers</span>
+                                <span class="skill-tag">Particle Effects</span>
+                                <span class="skill-tag">Data Management</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>&copy; 2025 VAYNE STUDIO | Professional Roblox Development</p>
+            <p>Discord: vaynezone | YouTube: @hkrsstudio | Roblox: Vayne</p>
+            <p>Commission me today! DM on Discord for custom projects</p>
+        </footer>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function contactCommission() {
+            alert("🎮 Commission Inquiry!\n\nContact me on:\n• Discord: vaynezone\n• Roblox: Vayne\n\nLet's discuss your project! Prices start from 400 Robux depending on complexity.");
+        }
+
+        // Add hover effects
+        document.querySelectorAll('.work-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-12px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Auto-play videos on hover
+        document.querySelectorAll('.project-video video').forEach(video => {
+            video.addEventListener('mouseenter', function() {
+                this.play();
+            });
+            
+            video.addEventListener('mouseleave', function() {
+                this.pause();
+                this.currentTime = 0;
+            });
+        });
+    </script>
+</body>
+</html>
